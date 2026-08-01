@@ -16,6 +16,7 @@ class SoundEngine {
         this.bgmAudio = null;
         this.bgmGain = null;
         this.bgmSource = null;
+        this.bgmVolumePercent = 50;
     }
 
     init() {
@@ -27,7 +28,7 @@ class SoundEngine {
             this.masterGain.connect(this.ctx.destination);
 
             this.bgmGain = this.ctx.createGain();
-            this.bgmGain.gain.value = 0.08;
+            this.bgmGain.gain.value = this.bgmVolumePercent / 100;
             this.bgmGain.connect(this.masterGain);
         }
         if (this.ctx.state === 'suspended') {
@@ -39,6 +40,21 @@ class SoundEngine {
         if (this.masterGain) {
             this.masterGain.gain.setValueAtTime(val, this.ctx.currentTime);
         }
+    }
+
+    setBgmVolumePercent(percent) {
+        const clamped = Math.max(0, Math.min(100, percent));
+        this.bgmVolumePercent = clamped;
+        const level = clamped / 100;
+
+        if (this.bgmGain && this.ctx) {
+            this.bgmGain.gain.setValueAtTime(level, this.ctx.currentTime);
+        }
+        if (this.bgmAudio) {
+            this.bgmAudio.volume = level;
+        }
+
+        return clamped;
     }
 
     toggleMute() {
@@ -59,7 +75,7 @@ class SoundEngine {
             this.bgmAudio = new Audio();
             this.bgmAudio.src = './Champ Has Arrived - NaaSongs.mp3';
             this.bgmAudio.loop = true;
-            this.bgmAudio.volume = 0.9;
+            this.bgmAudio.volume = this.bgmVolumePercent / 100;
             this.bgmAudio.preload = 'auto';
 
             if (!this.bgmSource) {
