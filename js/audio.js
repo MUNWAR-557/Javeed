@@ -13,6 +13,9 @@ class SoundEngine {
         this.isPlayingBgm = false;
         this.bgmOscillators = [];
         this.bgmTimer = null;
+        this.bgmAudio = null;
+        this.bgmGain = null;
+        this.bgmSource = null;
     }
 
     init() {
@@ -22,6 +25,10 @@ class SoundEngine {
             this.masterGain = this.ctx.createGain();
             this.masterGain.gain.value = 0.6;
             this.masterGain.connect(this.ctx.destination);
+
+            this.bgmGain = this.ctx.createGain();
+            this.bgmGain.gain.value = 0.08;
+            this.bgmGain.connect(this.masterGain);
         }
         if (this.ctx.state === 'suspended') {
             this.ctx.resume();
@@ -42,59 +49,35 @@ class SoundEngine {
         return this.isMuted;
     }
 
-    // Ambient Synth Pad (Cosmic / Magical background)
+    // Ambient background track from the uploaded MP3
     startAmbientBgm() {
         if (this.isPlayingBgm) return;
         this.init();
         this.isPlayingBgm = true;
 
-        const chordFrequencies = [
-            [130.81, 164.81, 196.00, 246.94], // C maj7
-            [146.83, 174.61, 220.00, 261.63], // D min7
-            [110.00, 130.81, 164.81, 196.00], // A min7
-            [174.61, 220.00, 261.63, 329.63]  // F maj7
-        ];
+        if (!this.bgmAudio) {
+            this.bgmAudio = new Audio();
+            this.bgmAudio.src = './Champ Has Arrived - NaaSongs.mp3';
+            this.bgmAudio.loop = true;
+            this.bgmAudio.volume = 0.9;
+            this.bgmAudio.preload = 'auto';
 
-        let chordIdx = 0;
-        const playChord = () => {
-            if (!this.isPlayingBgm) return;
-            const freqs = chordFrequencies[chordIdx % chordFrequencies.length];
-            chordIdx++;
+            if (!this.bgmSource) {
+                this.bgmSource = this.ctx.createMediaElementSource(this.bgmAudio);
+                this.bgmSource.connect(this.bgmGain);
+            }
+        }
 
-            freqs.forEach(freq => {
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                const filter = this.ctx.createBiquadFilter();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(400, this.ctx.currentTime);
-
-                // Slow fade in and fade out envelope
-                const now = this.ctx.currentTime;
-                gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.04, now + 2);
-                gain.gain.linearRampToValueAtTime(0, now + 4.8);
-
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.masterGain);
-
-                osc.start(now);
-                osc.stop(now + 5);
-            });
-
-            this.bgmTimer = setTimeout(playChord, 4500);
-        };
-
-        playChord();
+        this.bgmAudio.currentTime = 0;
+        this.bgmAudio.play().catch(() => {});
     }
 
     stopAmbientBgm() {
         this.isPlayingBgm = false;
         if (this.bgmTimer) clearTimeout(this.bgmTimer);
+        if (this.bgmAudio) {
+            this.bgmAudio.pause();
+        }
     }
 
     // Procedural Piano Notes (Soft Happy Birthday melody)
