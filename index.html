@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Javeed! | A Magical Celebration</title>
+    <meta name="description" content="A premium, cinematic, interactive birthday surprise website created with love for an extraordinary brother, Javeed.">
+
+    <!-- CSS Styling -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Canvas for Starfield Space, Fireworks, Confetti & Physics Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Custom Glowing Cursor -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+
+    <!-- Floating Control Toolbar -->
+    <div class="top-toolbar">
+        <button id="brand-logo" class="tool-btn" title="Click 5 times for Easter Egg!">👑</button>
+        <button id="audio-toggle-btn" class="tool-btn" title="Toggle Sound">🔊</button>
+    </div>
+
+    <!-- ==========================================================================
+         STAGE 0: LANDING OVERLAY (Black screen, Photo, Typing, Tap to Begin)
+         ========================================================================== -->
+    <div id="stage-landing" class="stage active">
+        <div class="profile-img-container" style="width: 150px; height: 150px; margin-bottom: 25px; box-shadow: 0 0 35px var(--gold-primary), 0 0 60px var(--cyan-glow);">
+            <img src="images/javeed.jpg" alt="Javeed" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+        </div>
+        <div class="typing-container">
+            <span id="typing-text"></span>
+        </div>
+        <button id="begin-btn" class="glow-btn" style="display: none; cursor: pointer; z-index: 1000;">
+            ✨ Tap to Begin ✨
+        </button>
+    </div>
+
+    <!-- ==========================================================================
+         MAIN STAGES CONTAINER
+         ========================================================================== -->
+    <div id="app-container">
+
+        <!-- STAGE 1: CINEMATIC INTRO GIFT BOX -->
+        <div id="stage-intro" class="stage hidden">
+            <h2 class="section-heading">A Surprise Prepared <span>For Javeed</span></h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">Tap the magical gift box to unwrap your celebration!</p>
+            <div class="gift-box-wrapper">
+                <div id="gift-box" class="gift-box">
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <div class="gift-bow">🎁</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN SCROLLABLE CONTENT (Revealed after Gift Box Click) -->
+        <div id="main-stages" class="hidden">
+
+            <!-- STAGE 2: HERO & BIRTHDAY CAKE -->
+            <section id="stage-hero" class="stage">
+                <h1 id="hero-animated-title" class="hero-title">🎉 Happy Birthday, Javeed! 🎉</h1>
+                
+                <div class="glass-card hero-profile-card">
+                    <div class="profile-img-container">
+                        <img id="brother-avatar-img" src="images/javeed.jpg" alt="Javeed's Photo">
+                    </div>
+                    <h2 class="brother-name">JAVEED</h2>
+                    <p class="brother-meta">Turning <span>17</span> Today • <span>01 / 08 / 2026</span></p>
+                </div>
+
+                <!-- Interactive Birthday Cake -->
+                <div class="cake-section" style="text-align: center;">
+                    <p style="color: var(--gold-primary); font-weight: 600; margin-bottom: 10px;">🕯️ Click the Candle to Blow out the Flame & Make a Wish!</p>
+                    <div id="cake-container" class="cake-container">
+                        <div class="candle">
+                            <div id="candle-flame" class="candle-flame"></div>
+                        </div>
+                        <div class="cake-tier tier-top">
+                            <div class="frosting"></div>
+                        </div>
+                        <div class="cake-tier tier-middle">
+                            <div class="frosting"></div>
+                        </div>
+                        <div class="cake-tier tier-bottom">
+                            <div class="frosting"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 3: MEMORY TIMELINE -->
+            <section id="stage-timeline" class="stage active">
+                <h2 class="section-heading">Unforgettable <span>Journey of Javeed</span></h2>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-card">
+                            <img src="images/memory1.jpg" alt="Javeed Riverside Journey" style="height: 220px; object-fit: cover; object-position: center top;">
+                            <h3 class="timeline-title">Riverside Memories</h3>
+                            <p class="timeline-desc">Every journey with you, Javeed, from peaceful reflections to bold adventures, is a treasured memory.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-card">
+                            <img src="images/memory2.jpg" alt="Javeed and Munawar Jersey Photo" style="height: 220px; object-fit: cover; object-position: center top;">
+                            <h3 class="timeline-title">JAVEED (#18) & MUNAWAR (#07)</h3>
+                            <p class="timeline-desc">Brothers on and off the field. Standing side-by-side through every game of life!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 4: SURPRISE ENVELOPES -->
+            <section id="stage-envelopes" class="stage active">
+                <h2 class="section-heading">Special <span>Heartfelt Messages</span></h2>
+                <div class="envelopes-grid">
+                    <div class="envelope">
+                        <div class="envelope-icon">✉️</div>
+                        <div class="envelope-label">Open Letter #1</div>
+                    </div>
+                    <div class="envelope">
+                        <div class="envelope-icon">💌</div>
+                        <div class="envelope-label">Open Letter #2</div>
+                    </div>
+                    <div class="envelope">
+                        <div class="envelope-icon">📜</div>
+                        <div class="envelope-label">Open Letter #3</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 5: FUN BALLOON POPPING GAME -->
+            <section id="stage-balloons" class="stage active">
+                <h2 class="section-heading">Pop Javeed's <span>Birthday Balloons!</span></h2>
+                <div id="balloon-playground" class="balloon-playground">
+                    <div id="balloon-score" class="score-badge">Pops: 0</div>
+                </div>
+            </section>
+
+            <!-- STAGE 6: SCRATCH CARD SURPRISE -->
+            <section id="stage-scratch" class="stage active">
+                <h2 class="section-heading">Scratch for a <span>Special Secret</span></h2>
+                <div class="scratch-card-container">
+                    <div class="scratch-reveal-text">
+                        Javeed, You are the Best Brother in the World ❤️
+                    </div>
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+            </section>
+
+            <!-- STAGE 7: BROTHER QUIZ -->
+            <section id="stage-quiz" class="stage active">
+                <h2 class="section-heading">How Well <span>Do You Know Javeed?</span></h2>
+                <div class="glass-card quiz-card">
+                    <div id="quiz-question-text" class="quiz-question">Loading Quiz Question...</div>
+                    <div id="quiz-options-container" class="quiz-options"></div>
+                </div>
+            </section>
+
+            <!-- STAGE 9: FINAL TREASURE CHEST SURPRISE -->
+            <section id="stage-treasure" class="stage active">
+                <h2 class="section-heading">The Ultimate <span>Treasure</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Click the golden chest to unlock your final birthday gift...</p>
+                <div class="treasure-wrapper">
+                    <div id="treasure-chest" class="treasure-chest">
+                        <div class="chest-lid"></div>
+                    </div>
+                </div>
+
+                <div id="final-quote-card" class="glass-card final-quote-card">
+                    <p class="final-quote-text">
+                        "Thank you for being the most amazing brother, Javeed. Happy 17th Birthday! No matter where life takes us, you'll always be my hero. ❤️"
+                    </p>
+                </div>
+            </section>
+
+            <!-- STAGE 10: ENDING -->
+            <section id="stage-ending" class="stage active" style="text-align: center; margin-top: 60px;">
+                <div class="ending-credits">Made with ❤️ just for Javeed.</div>
+            </section>
+
+        </div> <!-- /main-stages -->
+
+    </div> <!-- /app-container -->
+
+    <!-- Envelope Letter Unfold Modal -->
+    <div id="letter-modal" class="letter-modal">
+        <div class="letter-paper">
+            <span id="close-letter-btn" class="close-letter-btn">&times;</span>
+            <h3 id="letter-modal-title" class="letter-title">A Special Note</h3>
+            <p id="letter-modal-body" class="letter-body">Card message loading...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
